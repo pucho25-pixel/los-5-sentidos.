@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Los 5 Sentidos · Percepción humana</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a1020; --panel:#111a2e; --panel2:#17223b; --line:#24324f;
+  --txt:#e6ecf5; --mut:#93a3bd; --amb:#f5b301; --grn:#3ddc97; --red:#ff5d5d; --cy:#4cc9f0;
+  --vista:#4cc9f0; --oido:#b388ff; --tacto:#ff9f43; --gusto:#ff6b9d; --olfato:#3ddc97;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+html,body{width:100%;min-height:100%;overflow-x:hidden;background:var(--bg);color:var(--txt);font-family:'IBM Plex Sans',system-ui,sans-serif;line-height:1.6;font-size:15.5px}
+body{min-width:320px}
+button,input,select{font:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--cy);outline-offset:3px}
+.mono{font-family:'IBM Plex Mono',monospace}
+a{color:var(--cy)}
+/* ---------- barra superior ---------- */
+header{position:sticky;top:0;z-index:20;background:rgba(10,16,32,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 24px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.06em}
+.brand .dot{width:10px;height:10px;border-radius:50%;background:var(--grn);box-shadow:0 0 10px var(--grn)}
+.brand small{color:var(--mut);font-weight:400;letter-spacing:.02em}
+nav{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+nav button{background:none;border:1px solid transparent;color:var(--mut);font:600 12.5px 'IBM Plex Mono',monospace;letter-spacing:.05em;padding:7px 11px;border-radius:6px;cursor:pointer;text-transform:uppercase}
+nav button:hover{color:var(--txt);border-color:var(--line)}
+nav button.on{color:var(--bg);background:var(--amb)}
+.progress{height:3px;background:var(--line)}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--amb),var(--grn));transition:width .4s}
+/* ---------- layout ---------- */
+main{width:100%;max-width:1200px;margin:0 auto;padding:34px 24px 60px}
+.menu-toggle{display:none;background:transparent;color:var(--txt);border:1px solid var(--line);border-radius:7px;padding:8px 12px;cursor:pointer;font-weight:600}
+.grid>*{min-width:0}
+.card{min-width:0}
+.flow,.path{max-width:100%}
+img,video,iframe{max-width:100%}
+section{display:none;animation:fade .45s ease}
+section.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h1{font-size:clamp(30px,5vw,52px);line-height:1.08;letter-spacing:-.01em}
+h2{font-size:clamp(22px,3vw,30px);margin-bottom:6px}
+h3{font-size:18px;margin:18px 0 8px}
+p{margin-bottom:12px}
+.kicker{font:600 12px 'IBM Plex Mono',monospace;letter-spacing:.18em;color:var(--amb);text-transform:uppercase;margin-bottom:10px}
+.lead{color:var(--mut);font-size:17px;max-width:760px}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.g5{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px}
+.card.alt{background:var(--panel2)}
+.tag{display:inline-block;font:600 11px 'IBM Plex Mono',monospace;letter-spacing:.08em;padding:3px 8px;border-radius:4px;background:var(--line);color:var(--mut);text-transform:uppercase}
+.callout{border-left:3px solid var(--amb);background:rgba(245,179,1,.07);padding:14px 18px;border-radius:0 10px 10px 0;margin:16px 0}
+.callout.g{border-color:var(--grn);background:rgba(61,220,151,.07)}
+.callout.r{border-color:var(--red);background:rgba(255,93,93,.07)}
+.callout b{color:var(--txt)}
+ul.clean{list-style:none}
+ul.clean li{padding:6px 0 6px 22px;position:relative;border-bottom:1px dashed var(--line)}
+ul.clean li:last-child{border:none}
+ul.clean li::before{content:"▸";position:absolute;left:4px;color:var(--amb)}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+.card table{min-width:520px}
+#cmp{min-width:650px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 11.5px 'IBM Plex Mono',monospace;letter-spacing:.07em;color:var(--mut);text-transform:uppercase}
+.btn{background:var(--amb);color:#111;border:none;font:700 13px 'IBM Plex Mono',monospace;letter-spacing:.05em;padding:10px 16px;border-radius:7px;cursor:pointer;text-transform:uppercase}
+.btn.ghost{background:none;color:var(--txt);border:1px solid var(--line)}
+.btn:hover{filter:brightness(1.1)}
+.next{display:flex;justify-content:flex-end;margin-top:28px}
+/* ---------- hero ---------- */
+.hero{display:grid;grid-template-columns:1.25fr 1fr;gap:34px;align-items:center;margin-bottom:34px}
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;gap:22px}
+  .g5{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+}
+@media(max-width:700px){
+  .top{padding:10px 16px;align-items:flex-start}
+  .brand{flex:1;min-width:0;flex-wrap:wrap;font-size:14px}
+  .brand small{width:100%;padding-left:20px}
+  .menu-toggle{display:inline-flex;align-items:center;gap:7px}
+  nav{display:none;flex:0 0 100%;width:100%;padding-top:8px;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  nav.open{display:grid}
+  nav button{width:100%;min-height:42px;padding:9px 7px;font-size:11px}
+  main{padding:24px 16px 44px}
+  .g2,.g3{grid-template-columns:minmax(0,1fr)}
+  .stabs{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .annunc{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ann{min-width:0;padding:11px}
+  .ann .v{font-size:18px;overflow-wrap:anywhere}
+  .ann .s{overflow-wrap:anywhere}
+  .card{padding:16px}
+  .lead{font-size:16px}
+  .next .btn{max-width:100%;white-space:normal}
+  .sense-head .big{font-size:44px}
+  #rtBox{min-height:150px;height:auto;font-size:17px}
+}
+@media(max-width:420px){
+  html,body{font-size:14.5px}
+  .top{padding:9px 12px}
+  main{padding:20px 12px 36px}
+  .stabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .annunc{grid-template-columns:1fr}
+  h1{font-size:32px}
+  h2{font-size:23px}
+  th,td{padding:8px;font-size:13px}
+  .flow{padding-bottom:16px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+.hero h1 span{color:var(--amb)}
+.annunc{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.ann{border:1px solid var(--line);border-radius:8px;padding:14px;background:#0d1528;cursor:pointer;transition:.2s}
+.ann:hover{transform:translateY(-2px)}
+.ann .l{font:600 11px 'IBM Plex Mono',monospace;letter-spacing:.12em}
+.ann .v{font-size:24px;font-weight:700}
+.ann .s{font-size:12.5px;color:var(--mut)}
+.stat{font:700 30px 'IBM Plex Sans';color:var(--amb)}
+/* ---------- flujo ---------- */
+.flow{display:flex;align-items:stretch;gap:0;overflow-x:auto;padding:6px 0 12px}
+.step{flex:1;min-width:140px;background:var(--panel);border:1px solid var(--line);padding:14px 12px;border-radius:10px;position:relative;cursor:pointer;transition:.2s}
+.step:hover,.step.on{border-color:var(--amb);background:var(--panel2)}
+.step .n{font:600 11px 'IBM Plex Mono';color:var(--amb)}
+.step b{display:block;font-size:14.5px;margin-top:4px}
+.arrow{align-self:center;color:var(--amb);padding:0 6px;font-size:18px}
+#flowInfo{min-height:96px}
+/* ---------- sentidos ---------- */
+.stabs{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:18px 0}
+@media(max-width:700px){.stabs{grid-template-columns:repeat(3,1fr)}}
+.stab{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 8px;text-align:center;cursor:pointer;color:var(--txt);font:inherit;transition:.2s}
+.stab .ic{font-size:26px;display:block}
+.stab span{font-weight:600;font-size:14px}
+.stab.on{border-width:2px}
+.sense-head{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.sense-head .big{font-size:54px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:14px 0}
+.fact{background:#0d1528;border:1px solid var(--line);border-radius:8px;padding:12px}
+.fact .l{font:600 10.5px 'IBM Plex Mono';letter-spacing:.1em;color:var(--mut);text-transform:uppercase}
+.fact .v{font-weight:700;font-size:16px}
+.path{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 4px}
+.path .nd{background:#0d1528;border:1px solid var(--line);padding:5px 10px;border-radius:20px;font-size:13px}
+.path .ar{color:var(--mut)}
+.subt{display:flex;gap:6px;margin:16px 0 0;flex-wrap:wrap}
+.subt button{background:none;border:1px solid var(--line);color:var(--mut);padding:7px 12px;border-radius:6px;cursor:pointer;font:600 12px 'IBM Plex Mono';text-transform:uppercase;letter-spacing:.05em}
+.subt button.on{color:var(--txt);border-color:var(--txt)}
+.subpanel{padding-top:14px}
+/* ---------- laboratorio ---------- */
+#rtBox{height:180px;border-radius:12px;display:flex;align-items:center;justify-content:center;font:700 20px 'IBM Plex Mono';cursor:pointer;user-select:none;background:#1d2a45;border:1px solid var(--line);text-align:center;padding:10px}
+.bs{background:#fff;border-radius:10px;height:150px;position:relative;margin:12px 0}
+.bs .x{position:absolute;left:18%;top:50%;transform:translate(-50%,-50%);font:700 34px sans-serif;color:#000}
+.bs .o{position:absolute;left:78%;top:50%;width:26px;height:26px;border-radius:50%;background:#000;transform:translate(-50%,-50%)}
+input[type=range]{width:100%;accent-color:var(--amb)}
+select{background:#0d1528;color:var(--txt);border:1px solid var(--line);border-radius:6px;padding:8px;font:inherit;width:100%}
+.meter{height:12px;background:#0d1528;border-radius:6px;overflow:hidden;border:1px solid var(--line)}
+.meter i{display:block;height:100%;background:var(--amb);transition:width .3s}
+/* ---------- quiz ---------- */
+.q{margin-bottom:6px}
+.opts{display:grid;gap:8px;margin:12px 0}
+.opt{text-align:left;background:#0d1528;border:1px solid var(--line);color:var(--txt);padding:11px 14px;border-radius:8px;cursor:pointer;font:inherit}
+.opt:hover:not([disabled]){border-color:var(--amb)}
+.opt.ok{border-color:var(--grn);background:rgba(61,220,151,.12)}
+.opt.no{border-color:var(--red);background:rgba(255,93,93,.12)}
+.fb{display:none}
+.qbar{display:flex;gap:5px;margin:10px 0 18px}
+.qbar i{flex:1;height:5px;border-radius:3px;background:var(--line)}
+.qbar i.ok{background:var(--grn)} .qbar i.no{background:var(--red)} .qbar i.cur{background:var(--amb)}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:13px;text-align:center;padding:20px}
+@media print{header,footer,.next,.menu-toggle{display:none!important}body{background:#fff;color:#111}main{max-width:none;padding:0}section{display:block!important;break-inside:avoid}.card{border:1px solid #bbb;background:#fff;color:#111}.lead,.card p{color:#333!important}}
+details{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:8px}
+details summary{cursor:pointer;font-weight:600}
+details p{margin:10px 0 0;color:var(--mut)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="top">
+    <div class="brand"><span class="dot"></span>LOS 5 SENTIDOS <small>· Percepción humana y factores humanos</small></div>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="nav">☰ Menú</button>
+    <nav id="nav" aria-label="Navegación principal">
+      <button data-s="inicio" class="on" type="button">Inicio</button>
+      <button data-s="fundamentos" type="button">Fundamentos</button>
+      <button data-s="sentidos" type="button">Los 5 sentidos</button>
+      <button data-s="mas" type="button">Más allá de 5</button>
+      <button data-s="lab" type="button">Laboratorio</button>
+      <button data-s="critico" type="button">Mitos</button>
+      <button data-s="quiz" type="button">Autoevaluación</button>
+      <button data-s="refs" type="button">Fuentes</button>
+    </nav>
+  </div>
+  <div class="progress"><i id="prog"></i></div>
+</header>
+
+<main>
+
+<!-- ===================== INICIO ===================== -->
+<section id="inicio" class="on">
+  <div class="hero">
+    <div>
+      <div class="kicker">Módulo de fisiología sensorial</div>
+      <h1>No vemos el mundo.<br><span>Lo reconstruimos.</span></h1>
+      <p class="lead" style="margin-top:16px">El cerebro no recibe luz, sonido ni olores: recibe impulsos eléctricos. Todo lo que llamamos "realidad" es un modelo que el sistema nervioso arma a partir de señales incompletas. Entender cómo funciona ese modelo y cuándo falla es la base de los factores humanos, la ergonomía y la seguridad operacional.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">
+        <button class="btn" onclick="go('fundamentos')">Empezar el recorrido</button>
+        <button class="btn ghost" onclick="go('quiz')">Ir a la autoevaluación</button>
+      </div>
+    </div>
+    <div class="annunc" id="annunc"></div>
+  </div>
+
+  <div class="grid g3">
+    <div class="card"><div class="tag">Objetivo 1</div><h3>Explicar la transducción</h3><p style="color:var(--mut)">Describir cómo cada receptor convierte una forma de energía física o química en potenciales de acción.</p></div>
+    <div class="card"><div class="tag">Objetivo 2</div><h3>Trazar las vías</h3><p style="color:var(--mut)">Seguir cada señal desde el receptor hasta su área cortical e identificar el relevo talámico (y la excepción olfativa).</p></div>
+    <div class="card"><div class="tag">Objetivo 3</div><h3>Reconocer los límites</h3><p style="color:var(--mut)">Identificar umbrales, adaptación e ilusiones, y explicar por qué importan en cabina, en el hangar y en el diseño de interfaces.</p></div>
+  </div>
+
+  <div class="callout" style="margin-top:22px"><b>Cómo usar esta página:</b> avanza con el menú superior. Cada sentido tiene tres capas: <i>Fisiología</i> (cómo funciona), <i>Límites</i> (cuándo falla) y <i>Aplicación</i> (qué significa en la aviación y la ingeniería). Al final hay un laboratorio interactivo y una autoevaluación de 10 preguntas.</div>
+</section>
+
+<!-- ===================== FUNDAMENTOS ===================== -->
+<section id="fundamentos">
+  <div class="kicker">01 · Fundamentos</div>
+  <h2>Del estímulo a la percepción</h2>
+  <p class="lead">Todos los sentidos siguen la misma arquitectura básica. Haz clic en cada etapa.</p>
+
+  <div class="flow" id="flow"></div>
+  <div class="card alt" id="flowInfo"></div>
+
+  <h3 style="margin-top:28px">Cuatro atributos que codifica todo estímulo</h3>
+  <div class="grid g2">
+    <div class="card"><div class="tag">Modalidad</div><p style="margin-top:8px">El <b>tipo</b> de sensación lo define <i>qué fibra</i> se activa, no el estímulo. Es la <b>ley de las energías nerviosas específicas</b> (Müller, 1835): un golpe en el ojo produce "luz" (fosfenos) porque el nervio óptico solo sabe decir "luz".</p></div>
+    <div class="card"><div class="tag">Intensidad</div><p style="margin-top:8px">Se codifica por la <b>frecuencia de disparo</b> de cada neurona y por el <b>reclutamiento</b> de más receptores. El potencial de acción es "todo o nada": no crece, se repite más rápido.</p></div>
+    <div class="card"><div class="tag">Localización</div><p style="margin-top:8px">Depende del <b>campo receptivo</b> y de los mapas topográficos de la corteza: retinotópico (visión), tonotópico (audición), somatotópico (tacto, el famoso homúnculo).</p></div>
+    <div class="card"><div class="tag">Duración</div><p style="margin-top:8px">Los receptores de <b>adaptación lenta</b> (tónicos) informan mientras dura el estímulo; los de <b>adaptación rápida</b> (fásicos) solo informan los cambios. Por eso dejas de sentir la ropa, pero notas cuando algo la roza.</p></div>
+  </div>
+
+  <h3 style="margin-top:28px">Psicofísica: medir la relación estímulo–sensación</h3>
+  <div class="grid g2">
+    <div class="card">
+      <b>Umbral absoluto</b>
+      <p style="color:var(--mut)">Intensidad mínima que se detecta el 50 % de las veces. En la teoría de detección de señales no hay un umbral fijo: la respuesta depende de la sensibilidad (d′) y del <b>criterio</b> del observador (fatiga, expectativa, costo de equivocarse).</p>
+      <b>Umbral diferencial (JND)</b>
+      <p style="color:var(--mut)">El cambio mínimo perceptible. La <b>ley de Weber</b> dice que es proporcional a la intensidad inicial:</p>
+      <p class="mono" style="font-size:18px;color:var(--amb);text-align:center">ΔI / I = k</p>
+      <p style="color:var(--mut)">Fechner derivó de ahí que la sensación crece con el <b>logaritmo</b> del estímulo, y por eso el sonido se mide en decibelios. Stevens propuso después una ley de potencia (S = k·Iⁿ) que se ajusta mejor a muchos sentidos.</p>
+    </div>
+    <div class="card">
+      <b>¿Por qué le importa esto a un ingeniero?</b>
+      <ul class="clean" style="margin-top:8px">
+        <li>Si una alarma sube de 80 a 82 dB en una cabina ruidosa, quizá nadie note el cambio. Diseñar una alerta es diseñar por encima del JND.</li>
+        <li>Un indicador que cambia de forma gradual y lenta puede pasar desapercibido por adaptación. Por eso los avisos críticos <b>parpadean</b> o suenan de forma intermitente.</li>
+        <li>El criterio de respuesta cambia con la fatiga y la expectativa: un inspector cansado al final del turno <b>ve menos fallas</b> aunque su agudeza visual sea la misma.</li>
+        <li>La redundancia multisensorial (luz + sonido + vibración) aumenta la probabilidad de detección. Es la lógica del <i>stick shaker</i> y de la bocina del tren de aterrizaje.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="next"><button class="btn" onclick="go('sentidos')">Siguiente: los 5 sentidos →</button></div>
+</section>
+
+<!-- ===================== SENTIDOS ===================== -->
+<section id="sentidos">
+  <div class="kicker">02 · Exploración por sentido</div>
+  <h2>Los cinco sentidos clásicos</h2>
+  <p class="lead">Selecciona un sentido. Revisa sus tres capas: fisiología, límites y aplicación.</p>
+  <div class="stabs" id="stabs"></div>
+  <div class="card" id="sensePanel"></div>
+  <div class="card alt" style="margin-top:18px">
+    <h3 style="margin-top:0">Tabla comparativa</h3>
+    <div style="overflow-x:auto"><table id="cmp"></table></div>
+  </div>
+  <div class="next"><button class="btn" onclick="go('mas')">Siguiente: más allá de 5 →</button></div>
+</section>
+
+<!-- ===================== MÁS ALLÁ ===================== -->
+<section id="mas">
+  <div class="kicker">03 · La verdad incómoda</div>
+  <h2>"Cinco sentidos" es una simplificación</h2>
+  <p class="lead">La lista viene de Aristóteles (<i>De Anima</i>, siglo IV a. C.), no de la neurociencia. Según cómo se cuenten los tipos de receptor, los autores hablan de entre 9 y más de 20 sentidos. Algunos de los que la lista deja fuera son, precisamente, los que más accidentes causan en aviación.</p>
+
+  <div class="grid g3" style="margin-top:18px">
+    <div class="card"><div class="tag" style="color:var(--amb)">Vestibular</div><h3>Equilibrio y aceleración</h3><p style="color:var(--mut)">Está en el oído interno. Los <b>canales semicirculares</b> (3, ortogonales) detectan la aceleración <b>angular</b>. Los <b>otolitos</b> (utrículo y sáculo) detectan la aceleración <b>lineal</b> y la gravedad, pero no pueden distinguir entre las dos.</p></div>
+    <div class="card"><div class="tag" style="color:var(--amb)">Propiocepción</div><h3>Posición del cuerpo</h3><p style="color:var(--mut)">La informan los husos musculares (longitud del músculo), los órganos tendinosos de Golgi (tensión) y los receptores articulares. Es lo que te permite tocarte la nariz con los ojos cerrados. Llega por la vía columna dorsal–lemnisco medial y al cerebelo.</p></div>
+    <div class="card"><div class="tag" style="color:var(--amb)">Interocepción</div><h3>Estado interno</h3><p style="color:var(--mut)">Hambre, sed, frecuencia cardiaca, distensión de órganos y química de la sangre (quimiorreceptores de CO₂ y O₂). Un dato clave: <b>la hipoxia no avisa</b>, porque el impulso de respirar responde sobre todo al CO₂ y no a la falta de O₂.</p></div>
+    <div class="card"><div class="tag">Termocepción</div><h3>Temperatura</h3><p style="color:var(--mut)">Usa canales TRP: TRPV1 se activa con calor y capsaicina (por eso el ají "quema") y TRPM8 con frío y mentol. Sus receptores son distintos de los del tacto.</p></div>
+    <div class="card"><div class="tag">Nocicepción</div><h3>Daño tisular</h3><p style="color:var(--mut)">Terminaciones libres con fibras Aδ (dolor rápido, punzante) y C (dolor lento, sordo). Nocicepción (la señal) y dolor (la experiencia) no son lo mismo: el dolor puede modularse en la médula y en el cerebro.</p></div>
+    <div class="card"><div class="tag">Equilibriocepción integrada</div><h3>Visión + vestíbulo + propiocepción</h3><p style="color:var(--mut)">Para orientarse, el cerebro combina tres fuentes. En tierra la visión domina y corrige a las otras dos. Sin referencia visual (vuelo en nubes o de noche), el vestíbulo y la propiocepción mandan… y se equivocan.</p></div>
+  </div>
+
+  <h3 style="margin-top:28px">Desorientación espacial: cuando el oído interno miente</h3>
+  <div style="overflow-x:auto"><table>
+    <tr><th>Ilusión</th><th>Mecanismo</th><th>Lo que siente el piloto</th><th>Riesgo</th></tr>
+    <tr><td><b>The leans</b></td><td>Un alabeo muy lento queda por debajo del umbral de los canales semicirculares. Al nivelar de golpe, sí se detecta el giro contrario.</td><td>Cree que está inclinado al lado opuesto aunque vuele nivelado.</td><td>Vuelve a inclinar el avión hacia el alabeo original.</td></tr>
+    <tr><td><b>Espiral de cementerio</b></td><td>En un viraje sostenido, el fluido de los canales alcanza la velocidad del conducto y la sensación de giro desaparece.</td><td>Cree que está nivelado mientras sigue en viraje descendente.</td><td>Tira de la palanca para frenar el descenso y cierra la espiral.</td></tr>
+    <tr><td><b>Ilusión somatogravica</b></td><td>Los otolitos no distinguen aceleración lineal de inclinación. Al acelerar hacia adelante, la fuerza resultante se siente como "nariz arriba".</td><td>Cree que está subiendo de forma pronunciada.</td><td>Baja la nariz cerca del terreno durante el despegue o el <i>go-around</i> nocturno.</td></tr>
+    <tr><td><b>Ilusión de Coriolis</b></td><td>Mover la cabeza durante un giro estimula a la vez dos planos de canales semicirculares.</td><td>Siente una sensación violenta de giro sobre otro eje.</td><td>Es la ilusión más desorientadora. Puede causar pérdida de control.</td></tr>
+  </table></div>
+  <div class="callout r"><b>Lección de diseño y de operación:</b> la solución no es "sentir mejor" sino <b>confiar en los instrumentos</b>. El horizonte artificial existe porque el cuerpo humano no evolucionó para volar sin referencia visual. Un buen diseño de cabina no intenta reemplazar a los sentidos, sino <b>compensar sus fallos conocidos</b>.</div>
+  <div class="next"><button class="btn" onclick="go('lab')">Siguiente: laboratorio →</button></div>
+</section>
+
+<!-- ===================== LABORATORIO ===================== -->
+<section id="lab">
+  <div class="kicker">04 · Laboratorio interactivo</div>
+  <h2>Experimenta tus propios límites</h2>
+  <p class="lead">Tres experimentos rápidos. Los resultados dependen de tu equipo (pantalla, mouse, navegador), así que úsalos como demostración, no como medición clínica.</p>
+
+  <div class="grid g2" style="margin-top:18px">
+    <div class="card">
+      <div class="tag">Experimento A</div>
+      <h3>Tiempo de reacción visual</h3>
+      <p style="color:var(--mut)">Haz clic en el recuadro para empezar. Cuando se ponga <b style="color:var(--grn)">verde</b>, haz clic lo más rápido que puedas. Hazlo 5 veces.</p>
+      <div id="rtBox" role="button" tabindex="0" aria-label="Prueba de tiempo de reacción. Activa para empezar">CLIC PARA EMPEZAR</div>
+      <p id="rtRes" style="margin-top:10px;color:var(--mut)" aria-live="polite">Intentos: —</p>
+      <div class="callout g" style="font-size:14px"><b>Referencia:</b> la reacción visual simple suele estar entre 200 y 250 ms, y la auditiva es algo más rápida (unos 150–170 ms). A 250 nudos, un avión recorre unos <b>32 m</b> en 250 ms. Y eso es solo <i>reaccionar</i>: reconocer, decidir y actuar puede tomar varios segundos.</div>
+    </div>
+
+    <div class="card">
+      <div class="tag">Experimento B</div>
+      <h3>Encuentra tu punto ciego</h3>
+      <p style="color:var(--mut)">Tápate el <b>ojo izquierdo</b>. Mira fijamente la <b>X</b> con el ojo derecho y acércate o aléjate de la pantalla despacio (a unos 30–50 cm). En cierto punto, el círculo negro <b>desaparece</b>.</p>
+      <div class="bs"><span class="x">✕</span><span class="o"></span></div>
+      <p style="color:var(--mut);font-size:14px">Esto pasa porque el disco óptico, donde sale el nervio óptico, no tiene fotorreceptores. Además, <b>tu cerebro rellena el hueco</b> con el fondo blanco. No percibes "nada": percibes una suposición.</p>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <div class="tag">Experimento C</div>
+    <h3>Calculadora de la ley de Weber</h3>
+    <div class="grid g2">
+      <div>
+        <label style="color:var(--mut);font-size:14px">Magnitud sensorial</label>
+        <select id="wSense"></select>
+        <label style="color:var(--mut);font-size:14px;display:block;margin-top:14px">Intensidad inicial: <b id="wIval" class="mono"></b></label>
+        <input type="range" id="wI" min="1" max="100" value="20">
+      </div>
+      <div>
+        <p style="margin-bottom:6px">Cambio mínimo perceptible (JND):</p>
+        <p class="stat mono" id="wOut">—</p>
+        <p id="wNote" style="color:var(--mut);font-size:14px"></p>
+      </div>
+    </div>
+    <p style="color:var(--mut);font-size:13px;margin-top:10px">Las fracciones de Weber son valores aproximados de referencia: cambian según el método, el rango de intensidad y la persona. La ley falla en los extremos (intensidades muy bajas o muy altas).</p>
+  </div>
+  <div class="next"><button class="btn" onclick="go('critico')">Siguiente: mitos →</button></div>
+</section>
+
+<!-- ===================== CRÍTICO ===================== -->
+<section id="critico">
+  <div class="kicker">05 · Pensamiento crítico</div>
+  <h2>Mitos, simplificaciones y datos discutidos</h2>
+  <p class="lead">Un profesional no repite datos: los verifica. Abre cada afirmación.</p>
+  <div style="margin-top:16px">
+    <details><summary>❌ "La lengua tiene zonas: dulce en la punta, amargo atrás"</summary><p>Es <b>falso</b>. Viene de una mala lectura (Boring, 1942) de una tesis alemana de 1901 que solo reportaba pequeñas diferencias de sensibilidad. Todas las zonas con papilas detectan los cinco sabores básicos.</p></details>
+    <details><summary>⚠️ "El ser humano puede distinguir 1 billón de olores"</summary><p>Lo publicó Bushdid et al. en <i>Science</i> (2014), pero el cálculo fue <b>cuestionado</b>: Gerkin y Castro (<i>eLife</i>, 2015) mostraron que la cifra depende mucho de los supuestos del modelo estadístico y podría variar en muchos órdenes de magnitud. Lo sólido es que el olfato humano discrimina mucho más de lo que se creía. La cifra exacta, no.</p></details>
+    <details><summary>⚠️ "Solo tenemos 5 sentidos"</summary><p>Es una <b>simplificación</b> histórica (ver la sección "Más allá de 5"). La vestibular, la propiocepción y la interocepción tienen receptores, vías y cortezas propias.</p></details>
+    <details><summary>⚠️ "Las personas ciegas oyen mejor"</summary><p>Es <b>parcialmente cierto</b>. No tienen mejor audición periférica, pero la corteza visual puede reasignarse a procesar sonido y tacto (plasticidad intermodal). Por eso muchas rinden mejor en <i>localizar</i> sonidos y en leer Braille. El efecto es mayor si la ceguera es temprana.</p></details>
+    <details><summary>❌ "Lo que veo es una copia fiel de la realidad"</summary><p><b>Falso.</b> Solo la fóvea (unos 2° del campo visual) tiene alta resolución. El resto es borroso, tienes un punto ciego en cada ojo y durante los movimientos sacádicos la visión se suprime. La imagen nítida y continua que "ves" es una construcción. Por eso existe la <b>ceguera por falta de atención</b>: puedes mirar directo a una herramienta olvidada en un motor y no verla.</p></details>
+    <details><summary>⚠️ "Si huelo combustible, sabré si hay una fuga"</summary><p><b>No es confiable.</b> El olfato se adapta en minutos: un técnico expuesto a un olor constante deja de percibirlo aunque la concentración siga alta. Además, algunos gases peligrosos (como el CO) son inodoros, y otros (como el H₂S en altas concentraciones) paralizan el olfato. Los sentidos sirven para <i>sospechar</i>; la <i>confirmación</i> la dan los instrumentos.</p></details>
+    <details><summary>✅ "La comida sabe distinta en un avión"</summary><p><b>Es cierto, con matices.</b> En la cabina presurizada (equivalente a unos 6 000–8 000 ft) baja la presión parcial de O₂ y la humedad suele ser muy baja. Eso reduce la sensibilidad olfativa y la gustativa. Estudios encargados por aerolíneas reportan caídas cercanas al 30 % en la percepción de dulce y salado, aunque son estudios con muestras pequeñas. El ruido de cabina también parece alterar el gusto.</p></details>
+  </div>
+  <div class="callout" style="margin-top:18px"><b>Preguntas para debatir en clase:</b><br>1) Si la percepción es una construcción, ¿qué tan confiable es un "reporte visual" en una inspección de mantenimiento? ¿Cómo lo harías más objetivo?<br>2) ¿Por qué los sistemas de alerta usan varias modalidades a la vez? ¿Cuándo la redundancia se convierte en <i>sobrecarga</i> sensorial?<br>3) Los sentidos se adaptan para ignorar lo constante. ¿Qué implica eso para un técnico que hace la misma tarea 200 veces al mes?</div>
+  <div class="next"><button class="btn" onclick="go('quiz')">Siguiente: autoevaluación →</button></div>
+</section>
+
+<!-- ===================== QUIZ ===================== -->
+<section id="quiz">
+  <div class="kicker">06 · Autoevaluación</div>
+  <h2>Pon a prueba lo aprendido</h2>
+  <div class="qbar" id="qbar"></div>
+  <div class="card" id="qcard"></div>
+</section>
+
+<!-- ===================== REFERENCIAS ===================== -->
+<section id="refs">
+  <div class="kicker">07 · Fuentes y glosario</div>
+  <h2>Referencias</h2>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card">
+      <h3 style="margin-top:0">Bibliografía</h3>
+      <ul class="clean" style="font-size:14.5px">
+        <li>Kandel, E. et al. <i>Principles of Neural Science</i>, 6.ª ed. McGraw-Hill, 2021. Parte IV: Percepción.</li>
+        <li>Purves, D. et al. <i>Neuroscience</i>, 6.ª ed. Oxford University Press, 2018.</li>
+        <li>Hall, J. E. y Hall, M. E. <i>Guyton y Hall. Tratado de fisiología médica</i>, 14.ª ed. Elsevier, 2021.</li>
+        <li>FAA. <i>Pilot's Handbook of Aeronautical Knowledge</i> (FAA-H-8083-25), cap. "Aeromedical Factors".</li>
+        <li>FAA. <i>Aviation Maintenance Technician Handbook – General</i> (FAA-H-8083-30), cap. "Human Factors".</li>
+        <li>Chandrashekar, J. et al. "The receptors and cells for mammalian taste". <i>Nature</i> 444, 2006.</li>
+        <li>Bushdid, C. et al. "Humans can discriminate more than 1 trillion olfactory stimuli". <i>Science</i> 343, 2014.</li>
+        <li>Gerkin, R. y Castro, J. "The number of olfactory stimuli that humans can discriminate is still unknown". <i>eLife</i>, 2015.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">Glosario</h3>
+      <table style="font-size:14px">
+        <tr><td><b>Transducción</b></td><td>Conversión de un estímulo en una señal eléctrica.</td></tr>
+        <tr><td><b>Potencial de receptor</b></td><td>Cambio graduado del potencial de membrana del receptor.</td></tr>
+        <tr><td><b>Campo receptivo</b></td><td>Región del espacio sensorial que activa a una neurona.</td></tr>
+        <tr><td><b>Adaptación</b></td><td>Disminución de la respuesta ante un estímulo constante.</td></tr>
+        <tr><td><b>JND</b></td><td><i>Just noticeable difference</i>: el umbral diferencial.</td></tr>
+        <tr><td><b>Tonotopía</b></td><td>Organización espacial por frecuencia del sonido.</td></tr>
+        <tr><td><b>Fóvea</b></td><td>Zona central de la retina, solo con conos y de máxima agudeza.</td></tr>
+        <tr><td><b>Endolinfa</b></td><td>Líquido del oído interno rico en K⁺.</td></tr>
+        <tr><td><b>GPCR</b></td><td>Receptor acoplado a proteína G. Se usa en la visión, el olfato y parte del gusto.</td></tr>
+        <tr><td><b>SD</b></td><td>Desorientación espacial (<i>spatial disorientation</i>).</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="callout g" style="margin-top:16px"><b>Idea final:</b> los sentidos son extraordinarios, pero evolucionaron para caminar sobre el suelo y con luz de día. En un entorno técnico (a 35 000 ft, de noche, con ruido y bajo presión), la competencia profesional consiste en <b>conocer sus límites y diseñar o trabajar alrededor de ellos</b>.</div>
+</section>
+
+</main>
+<footer>Los 5 Sentidos · Fisiología sensorial y factores humanos · Material didáctico para estudiantes universitarios</footer>
+
+<script>
+/* ================= NAVEGACIÓN ================= */
+const order=['inicio','fundamentos','sentidos','mas','lab','critico','quiz','refs'];
+const nav=document.getElementById('nav');
+const menuToggle=document.getElementById('menuToggle');
+function closeMenu(){
+  nav.classList.remove('open');
+  menuToggle.setAttribute('aria-expanded','false');
+  menuToggle.innerHTML='☰ Menú';
+}
+menuToggle.addEventListener('click',()=>{
+  const open=nav.classList.toggle('open');
+  menuToggle.setAttribute('aria-expanded',String(open));
+  menuToggle.innerHTML=open?'✕ Cerrar':'☰ Menú';
+});
+function go(id){
+  const target=document.getElementById(id);
+  if(!target)return;
+  document.querySelectorAll('main > section').forEach(s=>s.classList.toggle('on',s.id===id));
+  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.s===id));
+  document.getElementById('prog').style.width=((Math.max(0,order.indexOf(id))+1)/order.length*100)+'%';
+  closeMenu();
+  window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+}
+nav.querySelectorAll('button[data-s]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.s)));
+go('inicio');
+
+/* ================= DATOS DE LOS SENTIDOS ================= */
+const S={
+ vista:{n:'Vista',ic:'👁️',c:'var(--vista)',sub:'Sistema visual',
+  facts:[['Estímulo','Luz 380–750 nm'],['Receptores','~120 M bastones · ~6 M conos'],['Nervio','Óptico (II)'],['Corteza','V1 · occipital (área 17)']],
+  path:['Fotorreceptores','Células bipolares','Ganglionares','Quiasma óptico','NGL (tálamo)','V1 occipital'],
+  fis:`<p><b>Transducción:</b> en la oscuridad, el fotorreceptor está <i>despolarizado</i> porque hay canales de Na⁺ abiertos por GMPc (la "corriente oscura"). Un fotón isomeriza el retinal de la <b>rodopsina</b>. Eso activa la proteína G <b>transducina</b>, que activa la fosfodiesterasa. La fosfodiesterasa degrada el GMPc, los canales se cierran y la célula se <b>hiperpolariza</b>. Es contraintuitivo: <b>la luz apaga al receptor</b>.</p>
+  <p><b>Dos sistemas en uno:</b> los <b>bastones</b> son muy sensibles (pueden responder a un solo fotón), dan visión en blanco y negro y predominan en la periferia; sirven para la visión nocturna (escotópica). Los <b>conos</b> son de tres tipos (S, M, L, con picos de absorción en ~420, ~530 y ~560 nm), dan color y alta agudeza y se concentran en la <b>fóvea</b>.</p>
+  <p><b>Procesamiento:</b> desde V1 salen dos vías. La <b>vía ventral</b> (hacia el lóbulo temporal) responde al "qué" (forma, color, reconocimiento). La <b>vía dorsal</b> (hacia el lóbulo parietal) responde al "dónde" y al "cómo" (movimiento, posición, guía de la acción).</p>`,
+  lim:`<ul class="clean"><li><b>Adaptación a la oscuridad:</b> los conos se adaptan en ~7–10 min; los bastones necesitan ~30 min para su sensibilidad máxima. Una luz blanca intensa la reinicia en segundos.</li><li><b>Punto ciego nocturno:</b> como la fóvea no tiene bastones, de noche un objeto tenue <i>desaparece si lo miras directo</i>.</li><li><b>Punto ciego anatómico:</b> está en el disco óptico, a ~15° de la fóvea hacia el lado temporal.</li><li><b>Miopía de campo vacío:</b> sin nada en qué enfocar (cielo despejado, neblina), el ojo enfoca a 1–2 m y no detecta objetos lejanos.</li><li><b>Ceguera por falta de atención:</b> mirar no es ver; la atención filtra lo que llega a la conciencia.</li></ul>`,
+  app:`<ul class="clean"><li><b>Mirada descentrada:</b> de noche se enseña a mirar 10° fuera del objeto para usar los bastones.</li><li><b>Hipoxia:</b> la visión nocturna es de lo primero en degradarse con la altitud; la FAA recomienda oxígeno suplementario de noche por encima de 5 000 ft.</li><li><b>Ilusiones de aproximación:</b> una pista más angosta de lo normal da sensación de estar alto; una pendiente ascendente, también. El <i>black hole approach</i> (aproximación nocturna sobre agua o terreno sin luces) induce aproximaciones bajas.</li><li><b>Mantenimiento:</b> la inspección visual es la técnica de END más usada y la que más depende de la iluminación, la fatiga y la atención. Linternas, espejos y boroscopios compensan los límites de la fóvea.</li><li><b>Diseño de cabina:</b> el color rojo/ámbar/verde de los avisos se apoya en los conos. Por eso los mensajes nunca deben depender <i>solo</i> del color: cerca del 8 % de los hombres tiene alguna deficiencia de visión de color.</li></ul>`},
+ oido:{n:'Oído',ic:'👂',c:'var(--oido)',sub:'Sistema auditivo',
+  facts:[['Estímulo','Ondas de presión 20 Hz–20 kHz'],['Receptores','~3 500 CCI · ~12 000 CCE'],['Nervio','Vestibulococlear (VIII)'],['Corteza','A1 · giro de Heschl (41/42)']],
+  path:['Células ciliadas','Ganglio espiral','Núcleos cocleares','Oliva superior','Colículo inferior','NGM (tálamo)','A1 temporal'],
+  fis:`<p><b>Mecánica:</b> el tímpano y los huesecillos (martillo, yunque y estribo) funcionan como un <b>adaptador de impedancia</b>: concentran la presión del aire sobre la ventana oval, que es mucho más pequeña, y compensan la pérdida de energía al pasar del aire al líquido.</p>
+  <p><b>Transducción:</b> la onda viaja por la cóclea y hace vibrar la <b>membrana basilar</b>. Al moverse, los estereocilios de las células ciliadas se inclinan y tiran de los <i>tip links</i>, que abren canales mecanosensibles. Como la <b>endolinfa es rica en K⁺</b>, entra K⁺ y la célula se despolariza. Es una de las transducciones más rápidas del cuerpo (microsegundos).</p>
+  <p><b>Tonotopía:</b> la membrana basilar es rígida y estrecha en la base (responde a sonidos agudos) y ancha y flexible en el ápice (responde a graves). El cerebro sabe la frecuencia según <i>qué</i> parte vibra. Las <b>células ciliadas internas</b> envían la información; las <b>externas</b> amplifican activamente el movimiento (electromotilidad).</p>
+  <p><b>Localización:</b> el complejo olivar superior compara las diferencias de <b>tiempo</b> (graves) y de <b>intensidad</b> (agudos) entre los dos oídos.</p>`,
+  lim:`<ul class="clean"><li><b>Daño irreversible:</b> en los humanos, las células ciliadas <b>no se regeneran</b>. La pérdida inducida por ruido es acumulativa y suele empezar alrededor de 4 kHz.</li><li><b>Escala logarítmica:</b> cada +3 dB duplica la energía acústica. Con el criterio NIOSH (85 dBA por 8 h), a 88 dBA el límite seguro baja a 4 h.</li><li><b>Enmascaramiento:</b> un ruido de fondo intenso eleva el umbral de detección de otros sonidos, sobre todo en frecuencias cercanas.</li><li><b>Sordera por falta de atención:</b> con una carga de trabajo alta, una alarma sonora puede no ser procesada aunque se haya oído.</li></ul>`,
+  app:`<ul class="clean"><li><b>Rampa y hangar:</b> un motor a reacción puede superar los 140 dB cerca de la toma de aire. La protección doble (tapones + orejeras) no es opcional.</li><li><b>Alertas aurales:</b> la bocina de tren no extendido, las alertas de GPWS (<i>"PULL UP"</i>) y de TCAS usan sonidos distintos o voz para distinguirse entre sí y del ruido de cabina.</li><li><b>Comunicación:</b> la fraseología estandarizada y la colación (<i>read-back</i>) existen porque el canal auditivo es ruidoso y propenso a errores de expectativa (oír lo que se espera oír).</li><li><b>Diagnóstico:</b> un técnico experimentado reconoce un rodamiento dañado por el sonido, pero eso necesita confirmarse con análisis de vibraciones.</li></ul>`},
+ tacto:{n:'Tacto',ic:'✋',c:'var(--tacto)',sub:'Sistema somatosensorial',
+  facts:[['Estímulo','Presión, vibración, estiramiento'],['Receptores','Meissner · Merkel · Pacini · Ruffini'],['Vía','Columna dorsal – lemnisco medial'],['Corteza','S1 · giro poscentral (3,1,2)']],
+  path:['Mecanorreceptor','Ganglio de raíz dorsal','Columna dorsal','Núcleos grácil/cuneiforme','VPL (tálamo)','S1 parietal'],
+  fis:`<p><b>Cuatro mecanorreceptores</b> en la piel glabra (sin pelo), clasificados por profundidad y adaptación:</p>
+  <table><tr><th>Receptor</th><th>Adaptación</th><th>Profundidad</th><th>Detecta</th></tr>
+  <tr><td>Meissner</td><td>Rápida</td><td>Superficial</td><td>Roce, deslizamiento, vibración baja</td></tr>
+  <tr><td>Merkel</td><td>Lenta</td><td>Superficial</td><td>Presión fina, bordes, textura (Braille)</td></tr>
+  <tr><td>Pacini</td><td>Rápida</td><td>Profunda</td><td>Vibración alta (~200–300 Hz)</td></tr>
+  <tr><td>Ruffini</td><td>Lenta</td><td>Profunda</td><td>Estiramiento de la piel</td></tr></table>
+  <p style="margin-top:12px"><b>Dos vías ascendentes:</b> la <b>columna dorsal–lemnisco medial</b> lleva el tacto fino, la vibración y la propiocepción, y cruza en el bulbo. La <b>vía anterolateral (espinotalámica)</b> lleva el dolor, la temperatura y el tacto grueso, y cruza en la médula. Esta diferencia explica síndromes clínicos como el de Brown-Séquard.</p>
+  <p><b>Homúnculo:</b> en S1, la mano y los labios ocupan una superficie desproporcionada porque tienen mayor densidad de receptores y campos receptivos más pequeños.</p>`,
+  lim:`<ul class="clean"><li><b>Discriminación de dos puntos:</b> ~2–3 mm en la yema del dedo y ~40 mm o más en la espalda.</li><li><b>Adaptación:</b> dejas de sentir un estímulo constante (ropa, anillo, guante).</li><li><b>Frío:</b> la sensibilidad y la destreza de los dedos caen mucho cuando la piel se enfría.</li><li><b>Guantes:</b> reducen la discriminación y la sensación de torque.</li></ul>`,
+  app:`<ul class="clean"><li><b>Formas codificadas de mandos:</b> en los aviones de transporte, la palanca del tren termina en una <b>rueda</b> y la de flaps en un <b>perfil alar</b> (14 CFR 25.781). El piloto puede identificarlas por el tacto, sin mirar.</li><li><b>Stick shaker:</b> avisa la pérdida inminente sacudiendo la columna de control. Es una alerta táctil difícil de ignorar.</li><li><b>Mantenimiento:</b> sentir holguras, juego axial o rugosidades es útil, pero no reemplaza las tolerancias medidas con un instrumento calibrado.</li><li><b>Torque:</b> la "sensación" de apriete no es confiable; para eso existe el torquímetro.</li></ul>`},
+ gusto:{n:'Gusto',ic:'👅',c:'var(--gusto)',sub:'Sistema gustativo',
+  facts:[['Estímulo','Moléculas disueltas'],['Receptores','~2 000–8 000 botones gustativos'],['Nervios','VII · IX · X'],['Corteza','Ínsula y opérculo frontal']],
+  path:['Célula gustativa','Nervios VII/IX/X','Núcleo del tracto solitario','VPM (tálamo)','Ínsula'],
+  fis:`<p><b>Cinco cualidades básicas</b>, cada una con un mecanismo distinto:</p>
+  <table><tr><th>Sabor</th><th>Mecanismo</th><th>Función adaptativa</th></tr>
+  <tr><td>Salado</td><td>Canal iónico (ENaC): entra Na⁺</td><td>Equilibrio de electrolitos</td></tr>
+  <tr><td>Ácido</td><td>Canal de protones (OTOP1)</td><td>Detectar comida dañada o fruta verde</td></tr>
+  <tr><td>Dulce</td><td>GPCR T1R2 + T1R3</td><td>Energía (carbohidratos)</td></tr>
+  <tr><td>Umami</td><td>GPCR T1R1 + T1R3</td><td>Proteínas (glutamato)</td></tr>
+  <tr><td>Amargo</td><td>GPCR familia T2R (~25 tipos)</td><td>Detectar toxinas</td></tr></table>
+  <p style="margin-top:12px">Cada botón gustativo tiene entre 50 y 100 células, que se renuevan cada ~10–14 días. Los dos tercios anteriores de la lengua están inervados por el <b>VII</b> (cuerda del tímpano), el tercio posterior por el <b>IX</b> y la epiglotis por el <b>X</b>.</p>
+  <p><b>Gusto ≠ sabor:</b> lo que llamamos "sabor" (<i>flavor</i>) es sobre todo <b>olfato retronasal</b> más gusto, textura y temperatura. Con la nariz tapada, una manzana y una cebolla cruda se confunden.</p>`,
+  lim:`<ul class="clean"><li><b>Mapa de la lengua:</b> es un mito (ver la sección "Mitos").</li><li><b>Variación genética:</b> algunas personas son "supercatadoras" para ciertos amargos (gen TAS2R38).</li><li><b>Edad y tabaco:</b> reducen el número y la sensibilidad de los receptores.</li><li><b>El gusto es el sentido de mayor umbral:</b> necesita concentraciones relativamente altas comparado con el olfato.</li></ul>`,
+  app:`<ul class="clean"><li><b>Cabina presurizada:</b> la baja humedad y la menor presión parcial de O₂ reducen la percepción de dulce y salado. Las aerolíneas sazonan más la comida a bordo.</li><li><b>Ruido:</b> estudios de laboratorio sugieren que el ruido de fondo intenso suprime el dulce y realza el umami (por eso muchos piden jugo de tomate en vuelo).</li><li><b>Seguridad:</b> en un taller, el gusto <b>nunca</b> es una herramienta de identificación: fluidos como el Skydrol o el combustible son tóxicos.</li></ul>`},
+ olfato:{n:'Olfato',ic:'👃',c:'var(--olfato)',sub:'Sistema olfativo',
+  facts:[['Estímulo','Moléculas volátiles'],['Receptores','~400 tipos funcionales'],['Nervio','Olfatorio (I)'],['Corteza','Piriforme (sin relevo talámico previo)']],
+  path:['Neurona olfativa','Lámina cribosa','Bulbo olfatorio (glomérulos)','Tracto olfatorio','Corteza piriforme · amígdala · entorrinal'],
+  fis:`<p><b>Transducción:</b> el odorante se une a un receptor GPCR en los cilios de la neurona olfativa. Se activa la proteína G<sub>olf</sub>, luego la adenilato ciclasa, sube el AMPc y se abren canales CNG (entra Ca²⁺ y Na⁺). Después se abre un canal de Cl⁻ que amplifica la despolarización.</p>
+  <p><b>Código combinatorio:</b> cada neurona expresa <b>un solo tipo</b> de receptor (de unos 400). Todas las neuronas con el mismo receptor convergen en 1 o 2 <b>glomérulos</b> del bulbo. Un olor activa un <i>patrón</i> de glomérulos, como un acorde. Con 400 "notas", las combinaciones posibles son enormes.</p>
+  <p><b>La excepción anatómica:</b> el olfato es el único sentido cuya señal llega a la corteza (piriforme) <b>sin pasar antes por el tálamo</b>. Además conecta directamente con la <b>amígdala</b> y el <b>hipocampo</b>, lo que explica por qué un olor dispara recuerdos y emociones tan intensos (el "efecto Proust").</p>
+  <p><b>Renovación:</b> las neuronas olfativas son de las pocas neuronas que se regeneran en el adulto, cada ~30–60 días.</p>`,
+  lim:`<ul class="clean"><li><b>Adaptación rápida:</b> en minutos dejas de percibir un olor constante, aunque siga presente.</li><li><b>Anosmia:</b> la pérdida del olfato es más común de lo que se cree (traumatismo, infecciones virales, edad).</li><li><b>Gases inodoros:</b> el monóxido de carbono no tiene olor; el nitrógeno y el CO₂ en concentraciones peligrosas tampoco avisan.</li><li><b>H₂S:</b> a altas concentraciones paraliza el nervio olfativo; "dejar de oler" puede significar más peligro, no menos.</li></ul>`,
+  app:`<ul class="clean"><li><b>Humo y olores en cabina:</b> un olor a quemado o a "calcetín sucio" (aceite en el aire de sangrado) es un reporte que activa procedimientos de <i>smoke/fumes</i>. Es una alerta temprana valiosa, aunque subjetiva.</li><li><b>Hangar:</b> por la adaptación, el técnico que lleva una hora junto a una fuga de combustible es el último en notarla. Los detectores de gases y la ventilación no se reemplazan con la nariz.</li><li><b>Diagnóstico:</b> el olor del aceite quemado o del aislamiento eléctrico sobrecalentado orienta la búsqueda, pero luego hay que confirmar con inspección.</li></ul>`}
+};
+const keys=Object.keys(S);
+
+/* tablero del inicio */
+document.getElementById('annunc').innerHTML=keys.map(k=>`<div class="ann" style="border-color:${S[k].c}" onclick="go('sentidos');pick('${k}')"><div class="l" style="color:${S[k].c}">${S[k].sub.toUpperCase()}</div><div class="v">${S[k].ic} ${S[k].n}</div><div class="s">${S[k].facts[1][1]}</div></div>`).join('')+
+`<div class="ann" style="border-color:var(--amb)" onclick="go('mas')"><div class="l" style="color:var(--amb)">CAUTION</div><div class="v">⚠️ +5</div><div class="s">Vestibular, propiocepción, interocepción…</div></div>`;
+
+/* pestañas */
+document.getElementById('stabs').innerHTML=keys.map(k=>`<button class="stab" id="t-${k}" onclick="pick('${k}')"><span class="ic">${S[k].ic}</span><span>${S[k].n}</span></button>`).join('');
+let curSub='fis';
+function pick(k){
+  keys.forEach(x=>{const t=document.getElementById('t-'+x);t.classList.toggle('on',x===k);t.style.borderColor=x===k?S[x].c:'var(--line)';});
+  const s=S[k];
+  document.getElementById('sensePanel').style.borderTop=`3px solid ${s.c}`;
+  document.getElementById('sensePanel').innerHTML=`
+   <div class="sense-head"><span class="big">${s.ic}</span><div><div class="kicker" style="color:${s.c};margin:0">${s.sub}</div><h2 style="margin:0">${s.n}</h2></div></div>
+   <div class="facts">${s.facts.map(f=>`<div class="fact"><div class="l">${f[0]}</div><div class="v">${f[1]}</div></div>`).join('')}</div>
+   <div class="l mono" style="font-size:11px;color:var(--mut);letter-spacing:.1em">VÍA NEURAL</div>
+   <div class="path">${s.path.map((p,i)=>`<span class="nd" style="${i==0||i==s.path.length-1?'border-color:'+s.c:''}">${p}</span>`).join('<span class="ar">→</span>')}</div>
+   <div class="subt">
+     <button data-t="fis">🔬 Fisiología</button><button data-t="lim">⚠️ Límites</button><button data-t="app">✈️ Aplicación</button>
+   </div>
+   <div class="subpanel" id="subp"></div>`;
+  const sp=document.querySelectorAll('.subt button');
+  const show=t=>{curSub=t;sp.forEach(b=>b.classList.toggle('on',b.dataset.t===t));document.getElementById('subp').innerHTML=s[t];};
+  sp.forEach(b=>b.onclick=()=>show(b.dataset.t));
+  show(curSub);
+}
+pick('vista');
+
+/* tabla comparativa */
+document.getElementById('cmp').innerHTML=`<tr><th>Sentido</th><th>Tipo de receptor</th><th>Mecanismo</th><th>Relevo talámico</th><th>Adaptación</th></tr>
+<tr><td>👁️ Vista</td><td>Fotorreceptor</td><td>GPCR (rodopsina) → hiperpolarización</td><td>NGL</td><td>Moderada (minutos)</td></tr>
+<tr><td>👂 Oído</td><td>Mecanorreceptor (célula ciliada)</td><td>Canal mecanosensible, entrada de K⁺</td><td>NGM</td><td>Baja</td></tr>
+<tr><td>✋ Tacto</td><td>Mecanorreceptor</td><td>Canales mecanosensibles (Piezo2)</td><td>VPL</td><td>Rápida o lenta, según el receptor</td></tr>
+<tr><td>👅 Gusto</td><td>Quimiorreceptor</td><td>Canales iónicos + GPCR</td><td>VPM</td><td>Moderada</td></tr>
+<tr><td>👃 Olfato</td><td>Quimiorreceptor (neurona)</td><td>GPCR → AMPc → canal CNG</td><td><b style="color:var(--amb)">No (directo a la corteza)</b></td><td>Muy rápida</td></tr>`;
+
+/* ================= FLUJO ================= */
+const F=[
+ ['Estímulo','Energía física o química','Una forma de energía del entorno: electromagnética (luz), mecánica (sonido, presión) o química (moléculas). Cada receptor responde mejor a un tipo de energía: su <b>estímulo adecuado</b>.'],
+ ['Receptor','Célula especializada','Puede ser una neurona modificada (olfato, tacto) o una célula epitelial que hace sinapsis con una neurona (gusto, audición, visión). Su especialización le da una sensibilidad enorme a un estímulo y casi nula a los demás.'],
+ ['Transducción','Energía → señal eléctrica','El estímulo abre o cierra canales iónicos, ya sea directamente (mecanorreceptores) o a través de segundos mensajeros (GPCR en la visión y el olfato). Se genera un <b>potencial de receptor</b> graduado: a mayor estímulo, mayor potencial.'],
+ ['Codificación','Potenciales de acción','Si el potencial de receptor supera el umbral, se generan potenciales de acción. La intensidad queda codificada en la <b>frecuencia</b> y la modalidad en la <b>línea marcada</b> (qué fibra se activa).'],
+ ['Relevo','Tálamo','Casi todas las vías hacen sinapsis en un núcleo específico del tálamo, que filtra y modula la señal según la atención y el estado de alerta. La gran excepción es el olfato.'],
+ ['Corteza','Áreas primarias y de asociación','La corteza primaria extrae rasgos básicos (bordes, frecuencias, ubicación). Las áreas de asociación integran, comparan con la memoria y generan el objeto percibido.'],
+ ['Percepción','Interpretación consciente','El cerebro combina la señal sensorial (de abajo hacia arriba) con las expectativas y el contexto (de arriba hacia abajo). Por eso dos personas pueden "ver" cosas distintas en la misma escena.']
+];
+const fl=document.getElementById('flow');
+fl.innerHTML=F.map((f,i)=>`<div class="step" data-i="${i}"><span class="n">0${i+1}</span><b>${f[0]}</b><span style="font-size:12.5px;color:var(--mut)">${f[1]}</span></div>`).join('<span class="arrow">›</span>');
+function flow(i){document.querySelectorAll('.step').forEach(s=>s.classList.toggle('on',+s.dataset.i===i));document.getElementById('flowInfo').innerHTML=`<div class="kicker" style="margin-bottom:4px">Etapa 0${i+1} · ${F[i][0]}</div><p style="margin:0">${F[i][2]}</p>`;}
+document.querySelectorAll('.step').forEach(s=>s.onclick=()=>flow(+s.dataset.i));
+flow(0);
+
+/* ================= LAB A: TIEMPO DE REACCIÓN ================= */
+const box=document.getElementById('rtBox'),res=document.getElementById('rtRes');
+let st='idle',t0=0,tm=null,times=[];
+function reactionAction(){
+  if(st==='idle'||st==='done'){
+    if(st==='done'||times.length>=5)times=[];
+    st='wait';box.style.background='#5a1f2a';box.textContent='ESPERA EL VERDE…';
+    tm=setTimeout(()=>{st='go';t0=performance.now();box.style.background='#1f7a52';box.textContent='¡CLIC!';},1200+Math.random()*2500);
+  }else if(st==='wait'){
+    clearTimeout(tm);st='idle';box.style.background='#1d2a45';box.textContent='DEMASIADO PRONTO · CLIC PARA REINTENTAR';
+  }else if(st==='go'){
+    const t=Math.round(performance.now()-t0);times.push(t);
+    const avg=Math.round(times.reduce((a,b)=>a+b,0)/times.length);
+    res.innerHTML=`Intentos: <b class="mono">${times.join(' · ')} ms</b> — Promedio: <b class="mono" style="color:var(--amb)">${avg} ms</b>`;
+    if(times.length>=5){st='done';box.style.background='#1d2a45';box.textContent=`PROMEDIO ${avg} ms · CLIC PARA REPETIR`;}
+    else{st='idle';box.style.background='#1d2a45';box.textContent=`${t} ms · CLIC PARA SEGUIR (${times.length}/5)`;}
+  }
+}
+box.addEventListener('click',reactionAction);
+box.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();reactionAction();}});
+
+/* ================= LAB C: WEBER ================= */
+const W=[
+ ['Peso levantado (g)',0.02,'g',10,'Con 500 g en la mano, necesitas ~10 g más para notar la diferencia.'],
+ ['Brillo de una luz (cd/m²)',0.08,'cd/m²',5,'Un indicador luminoso que se atenúa un 5 % pasa desapercibido.'],
+ ['Intensidad sonora (unidad relativa)',0.1,'u',5,'Por eso el oído se mide en escala logarítmica (dB).'],
+ ['Frecuencia de un tono (Hz)',0.003,'Hz',20,'El oído es finísimo para el tono: en 1 000 Hz detecta cambios de ~3 Hz.'],
+ ['Concentración de sal (mM)',0.15,'mM',2,'El gusto es poco preciso: hace falta un cambio de ~15 %.'],
+ ['Concentración de un olor (u. relativa)',0.07,'u',5,'Pero recuerda que la adaptación cambia todo con el tiempo.']
+];
+const ws=document.getElementById('wSense'),wi=document.getElementById('wI');
+ws.innerHTML=W.map((w,i)=>`<option value="${i}">${w[0]} · k ≈ ${w[1]}</option>`).join('');
+function weber(){const w=W[Number(ws.value)]||W[0];const I=Number(wi.value)*w[3];const d=I*w[1];
+  document.getElementById('wIval').textContent=`${I.toLocaleString('es-PE')} ${w[2]}`;
+  document.getElementById('wOut').textContent=`± ${d<1?d.toFixed(2):d.toFixed(1)} ${w[2]}`;
+  document.getElementById('wNote').innerHTML=`${w[4]}<br><span class="mono">ΔI = ${w[1]} × ${I} = ${d.toFixed(2)}</span>`;}
+ws.onchange=weber;wi.oninput=weber;weber();
+
+/* ================= QUIZ ================= */
+const Q=[
+ ['En la oscuridad, un bastón de la retina está:',['Hiperpolarizado y sin liberar neurotransmisor','Despolarizado por la "corriente oscura" de Na⁺','En reposo absoluto, sin flujo iónico','Disparando potenciales de acción a alta frecuencia'],1,'En la oscuridad hay canales abiertos por GMPc que mantienen al receptor despolarizado. La luz los cierra e hiperpolariza la célula. Además, los fotorreceptores no generan potenciales de acción: usan potenciales graduados.'],
+ ['¿Cuál es el único sentido cuya señal llega a la corteza sin pasar antes por el tálamo?',['Gusto','Audición','Olfato','Tacto'],2,'El bulbo olfatorio proyecta directamente a la corteza piriforme, la amígdala y la corteza entorrinal. Eso explica el vínculo tan fuerte entre olor, emoción y memoria.'],
+ ['Los sonidos agudos estimulan sobre todo:',['El ápice de la membrana basilar','La base de la membrana basilar','Los canales semicirculares','La trompa de Eustaquio'],1,'La base es estrecha y rígida y resuena con altas frecuencias; el ápice es ancho y flexible y resuena con las bajas. Es la tonotopía.'],
+ ['Un piloto acelera fuerte en un go-around nocturno y siente que la nariz sube demasiado. Es:',['Ilusión de Coriolis','The leans','Ilusión somatogravica','Miopía de campo vacío'],2,'Los otolitos no distinguen aceleración lineal de inclinación. La aceleración hacia adelante se interpreta como "nariz arriba" y el piloto tiende a bajar la nariz hacia el terreno.'],
+ ['¿Qué receptor permite leer Braille?',['Corpúsculo de Pacini','Disco de Merkel','Corpúsculo de Ruffini','Terminación libre'],1,'Los discos de Merkel son superficiales, de adaptación lenta y con campos receptivos pequeños: ideales para detectar bordes y formas finas.'],
+ ['Si una alarma sonora pasa de 80 dB a 83 dB, la energía acústica:',['Aumenta un 3 %','Aumenta un 30 %','Se duplica aproximadamente','Se multiplica por 10'],2,'El decibelio es logarítmico: +3 dB es aproximadamente el doble de energía y +10 dB es diez veces más. Aun así, la sensación de volumen no se duplica.'],
+ ['¿Por qué de noche conviene mirar ligeramente al costado de un objeto tenue?',['Porque la fóvea tiene más bastones','Porque la fóvea solo tiene conos, poco sensibles a la luz tenue','Para evitar el punto ciego del disco óptico','Porque los conos se adaptan más lento'],1,'La fóvea está formada por conos. Los bastones, mucho más sensibles, se concentran en la periferia (máxima densidad a ~15–20° del centro).'],
+ ['Según la ley de Weber, si con 200 g necesitas 4 g para notar un cambio, con 1 000 g necesitarás:',['4 g','10 g','20 g','40 g'],2,'k = 4/200 = 0,02. Entonces ΔI = 0,02 × 1 000 = 20 g. El JND crece en proporción a la intensidad.'],
+ ['Un técnico lleva una hora junto a una pequeña fuga de combustible y ya no la huele. La explicación más probable es:',['Anosmia permanente','Adaptación sensorial olfativa','La fuga se detuvo','El combustible es inodoro'],1,'Los receptores olfativos se adaptan rápido ante un estímulo constante. Por eso los sentidos no reemplazan a los detectores de gases.'],
+ ['El "mapa de la lengua" (dulce en la punta, amargo atrás) es:',['Correcto según la neurociencia actual','Correcto solo para el amargo','Un mito: todas las zonas con papilas detectan los cinco sabores','Válido solo en niños'],2,'Se originó en una mala interpretación de un estudio de 1901. Las diferencias regionales de sensibilidad son mínimas.']
+];
+let qi=0,score=0,ans=[];
+function drawBar(){document.getElementById('qbar').innerHTML=Q.map((_,i)=>`<i class="${ans[i]===true?'ok':ans[i]===false?'no':i===qi?'cur':''}"></i>`).join('');}
+function showQ(){
+  drawBar();
+  if(qi>=Q.length){
+    const p=Math.round(score/Q.length*100);
+    const msg=p>=90?'Nivel experto. Dominas la fisiología sensorial y sus aplicaciones.':p>=70?'Buen dominio. Revisa las preguntas que fallaste.':p>=50?'Base aceptable. Vuelve a las secciones de Fundamentos y Más allá de 5.':'Recomendado: recorre de nuevo el módulo completo antes de repetir.';
+    document.getElementById('qcard').innerHTML=`<div class="kicker">Resultado</div><p class="stat mono" style="font-size:48px">${score}/${Q.length}</p><p>${msg}</p><button class="btn" onclick="qi=0;score=0;ans=[];showQ()">Repetir</button>`;return;}
+  const q=Q[qi];
+  document.getElementById('qcard').innerHTML=`<div class="kicker">Pregunta ${qi+1} de ${Q.length}</div><p class="q" style="font-size:17px;font-weight:600">${q[0]}</p>
+   <div class="opts">${q[1].map((o,i)=>`<button class="opt" data-i="${i}">${String.fromCharCode(65+i)}) ${o}</button>`).join('')}</div>
+   <div class="fb callout" id="fb"></div><div class="next" style="margin-top:10px"><button class="btn" id="qn" style="display:none">Siguiente →</button></div>`;
+  document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i,ok=i===q[2];
+    document.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(+x.dataset.i===q[2])x.classList.add('ok');});
+    if(!ok)b.classList.add('no');
+    ans[qi]=ok;if(ok)score++;
+    const fb=document.getElementById('fb');fb.style.display='block';fb.className='fb callout '+(ok?'g':'r');
+    fb.innerHTML=`<b>${ok?'Correcto.':'Incorrecto.'}</b> ${q[3]}`;
+    document.getElementById('qn').style.display='inline-block';drawBar();
+  });
+  document.getElementById('qn').onclick=()=>{qi++;showQ();};
+}
+showQ();
+</script>
+</body>
+</html>
